@@ -1,0 +1,23 @@
+[project]
+name = "ttvchat-lens"
+version = "0.1.0"
+description = "Read Twitch live chat streams anonymously over IRC WebSocket."
+readme = "README.md"
+authors = [
+    { name = "skymiku39", email = "52848246+skymiku39@users.noreply.github.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "python-dotenv>=1.2.2",
+    "rich>=15.0.0",
+    "websockets>=16.0",
+]
+
+[project.scripts]
+ttvchat-lens = "ttvchat_lens:main"
+ttvchat-lens-app = "ttvchat_lens.app:main"
+ttvchat-lens-server = "ttvchat_lens.server:main"
+
+[build-system]
+requires = ["uv_build>=0.9.27,<0.10.0"]
+build-backend = "uv_build"

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TTVChat Lens</title>
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="toolbar">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <h1>TTVChat Lens</h1>
+        </div>
+        <p class="subtitle">Twitch 直播聊天室 · 匿名 IRC 讀取</p>
+      </header>
+
+      <section class="controls">
+        <label class="field">
+          <span>Twitch 頻道名 / 網址</span>
+          <input
+            id="channel-input"
+            type="text"
+            spellcheck="false"
+            placeholder="forsen 或 https://www.twitch.tv/forsen"
+            value="forsen"
+          />
+        </label>
+        <div class="actions">
+          <button id="connect-btn" class="btn primary">開始監聽</button>
+          <button id="disconnect-btn" class="btn ghost" disabled>停止</button>
+          <button id="clear-btn" class="btn ghost">清除</button>
+        </div>
+      </section>
+
+      <div id="status-bar" class="status idle">等待連線</div>
+
+      <main id="chat-list" class="chat-list" aria-live="polite"></main>
+
+      <footer class="footer">
+        <span id="message-count">0 則訊息</span>
+        <span id="backend-label">ws://127.0.0.1:8766</span>
+      </footer>
+    </div>
+  </body>
+</html>
